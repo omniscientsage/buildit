@@ -1,0 +1,386 @@
+:root {
+    --bg: #100e0e;
+    --card: #1b1717;
+    --line: #493333;
+    --text: #e9dfd0;
+    --mute: #a99a8c;
+    --blue: #762d3b;
+    --cyan: #b58b68;
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.7 Georgia, 'Times New Roman', serif;
+}
+
+header,
+main,
+footer {
+    max-width: 1100px;
+    margin: auto;
+    padding: 18px 22px;
+}
+
+header,
+nav,
+.row {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+header {
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+}
+
+a {
+    color: var(--cyan);
+}
+
+nav a,
+.logo {
+    color: var(--text);
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #c77b85;
+}
+
+.logo {
+    font-size: 1.7rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+h1,
+h2,
+h3 {
+    font-family: Georgia, 'Times New Roman', serif;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1.1;
+    color: #eee2d1;
+}
+
+h2 {
+    color: #d4bba5;
+}
+
+.hero,
+.grid {
+    display: grid;
+    gap: 22px;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    align-items: start;
+}
+
+.card {
+    background: linear-gradient(145deg, #211a1a, #151212);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 22px;
+    transition: .25s ease;
+}
+
+a.card {
+    color: var(--text);
+    text-decoration: none;
+}
+
+a.card:hover {
+    transform: translateY(-4px);
+    border-color: #a45b66;
+    box-shadow: 0 12px 30px #0008;
+}
+
+.btn,
+button,
+input,
+select {
+    font: inherit;
+    border-radius: 3px;
+    padding: 10px 17px;
+    border: 1px solid var(--line);
+    background: #211a1a;
+    color: var(--text);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn,
+.primary {
+    background: #762d3b;
+    border-color: #a04b5a;
+    color: #fff0e8;
+    font-weight: bold;
+}
+
+.btn:hover,
+button:hover,
+.primary:hover {
+    background: #934252;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+input[type=search] {
+    flex: 1;
+    cursor: text;
+}
+
+.thumb {
+    font-size: 3rem;
+    text-align: center;
+    background: linear-gradient(135deg, #302020, #171313);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 20px;
+}
+
+.mute {
+    color: var(--mute);
+}
+
+pre {
+    background: #0b0909;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 16px;
+    overflow: auto;
+    font-size: 13px;
+    color: #d7c5b6;
+}
+
+.flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 16px 0;
+}
+
+.flow b {
+    border: 1px solid #89515a;
+    border-radius: 3px;
+    padding: 10px 14px;
+    background: #211718;
+}
+
+.flow i {
+    color: var(--cyan);
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 24px;
+}
+
+aside button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 7px;
+}
+
+aside .on {
+    border-color: #b15c69;
+    background: #382027;
+}
+
+progress {
+    width: 100%;
+    accent-color: #963f50;
+}
+
+.fix {
+    border-left: 3px solid #963f50;
+    padding-left: 14px;
+}
+
+td {
+    border-bottom: 1px solid var(--line);
+    padding: 9px 12px;
+}
+
+tr.on {
+    background: #382027;
+}
+
+.ping {
+    width: 130px;
+    height: 130px;
+    margin: 16px auto;
+    border-radius: 50%;
+    border: 3px solid #a45b66;
+    animation: ping var(--speed, 1s) infinite;
+}
+
+@keyframes ping {
+    to {
+        transform: scale(1.25);
+        opacity: .15;
+    }
+}
+
+footer {
+    border-top: 1px solid var(--line);
+    color: var(--mute);
+    margin-top: 50px;
+}
+
+@media(max-width:720px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+    header {
+        gap: 12px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+.logo {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #a65360;
+}
+
+body {
+    font-family: 'Crimson Text', Georgia, serif;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Cinzel', Georgia, serif;
+}
+
+footer {
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+
+/* BUILDIt Gothic project layout */
+
+.hero {
+    min-height: 440px;
+    align-items: center;
+    padding: 55px 0;
+}
+
+.hero-visual {
+    min-height: 340px;
+    background: radial-gradient(circle, #48252c, #171111 70%);
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-icon {
+    font-size: 8rem;
+    background: none;
+}
+
+.intro-section,
+.project-section {
+    padding: 55px 0;
+    border-top: 1px solid var(--line);
+}
+
+.tutorial-heading {
+    padding: 30px 0;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 25px;
+}
+
+.tutorial-content {
+    background: #191414;
+    border: 1px solid var(--line);
+    padding: 30px;
+}
+
+.tutorial-content h2 {
+    font-size: 2rem;
+}
+
+.tutorial-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+}
+
+.tutorial-content td {
+    border-bottom: 1px solid var(--line);
+    padding: 12px;
+}
+
+.disclaimer {
+    margin-top: 45px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    color: var(--mute);
+}
+
+aside {
+    border-right: 1px solid var(--line);
+    padding-right: 15px;
+}
+
+aside button {
+    font-size: .9rem;
+}
+
+@media(max-width:720px) {
+    .hero {
+        padding: 25px 0;
+    }
+    .hero-visual {
+        min-height: 220px;
+    }
+    .tutorial-content {
+        padding: 17px;
+    }
+    aside {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 15px;
+    }
+}
+
+
+/* Smaller title on project documentation pages */
+
+.tutorial-heading h1 {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: 1px;
+}
